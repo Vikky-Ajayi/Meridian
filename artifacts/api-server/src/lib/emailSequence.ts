@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { AdminApplication } from "./applications";
+import { withSenderName } from "./emailSender";
 import type { FormType } from "./whatsappTemplates";
 
 // Email follow-up sequence. When an applicant is approved they get an
@@ -19,7 +20,7 @@ const RESEND_API_URL = "https://api.resend.com/emails";
 const DESK_WHATSAPP_DIGITS = "447886857463";
 const DESK_WHATSAPP_DISPLAY = "+44 7886 857463";
 
-const fromAddress = () => process.env.APPLICATION_FROM_EMAIL || process.env.OTP_FROM_EMAIL || "";
+const fromAddress = () => withSenderName(process.env.APPLICATION_FROM_EMAIL || process.env.OTP_FROM_EMAIL);
 const replyTo = () => process.env.APPLICATION_REPLY_TO || "clients@envoiandco.com";
 const linkSecret = () => process.env.EMAIL_LINK_SECRET || process.env.OTP_SECRET || "";
 const apiBase = () => (process.env.PUBLIC_API_URL || "https://meridian-production-960e.up.railway.app").replace(/\/$/, "");

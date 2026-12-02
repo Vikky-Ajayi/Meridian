@@ -1,10 +1,11 @@
+import { withSenderName } from "./emailSender";
 import { renderOtpEmail, renderOtpEmailText } from "./otpEmailTemplate";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 
 export async function sendOtpEmail(email: string, otp: string) {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.OTP_FROM_EMAIL;
+  const from = withSenderName(process.env.OTP_FROM_EMAIL);
 
   if (!apiKey) {
     throw new Error("RESEND_API_KEY is not set");
