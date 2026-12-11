@@ -6,7 +6,8 @@ import {
 } from '@workspace/api-client-react';
 import { Logo } from '@/components/ui/Logo';
 import { COUNTRIES } from '@/lib/countries';
-import { DESK_WHATSAPP_LINK, DESK_WHATSAPP_NUMBER } from '@/lib/contact';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { DESK_WHATSAPP_LINK } from '@/lib/contact';
 import {
   AMOUNT_OPTIONS,
   CURRENCIES,
@@ -119,7 +120,7 @@ function Aside() {
         <span className="flex gap-2.5 items-start"><Check className="mt-0.5 flex-none" />One dedicated contact</span>
         <span className="flex gap-2.5 items-start">
           <Check className="mt-0.5 flex-none" />
-          <span>Prefer to talk? WhatsApp <a className="font-semibold text-[#0A1633] underline" href={DESK_WHATSAPP_LINK} target="_blank" rel="noreferrer">{DESK_WHATSAPP_NUMBER}</a></span>
+          <span>Prefer to talk? <a className="inline-flex items-center gap-1.5 font-semibold text-[#0A1633] underline" href={DESK_WHATSAPP_LINK} target="_blank" rel="noreferrer"><WhatsAppIcon size={15} />Chat with us on WhatsApp</a></span>
         </span>
       </div>
     </aside>

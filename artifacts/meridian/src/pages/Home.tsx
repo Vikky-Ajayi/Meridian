@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import globe from '@/assets/landing-globe.png';
-import { DESK_WHATSAPP_LINK, DESK_WHATSAPP_NUMBER } from '@/lib/contact';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { DESK_WHATSAPP_LINK } from '@/lib/contact';
 import { SERVICES } from '@/lib/services';
 
 // Landing page. Doubles as the ads landing page: every section leads to the
@@ -243,10 +244,16 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <p className="mt-6 mb-0 text-[14px] text-white/85">
-            Prefer to talk first? WhatsApp the desk on{' '}
-            <a href={DESK_WHATSAPP_LINK} target="_blank" rel="noreferrer" className="font-semibold text-white underline">{DESK_WHATSAPP_NUMBER}</a>
-          </p>
+          <p className="mt-8 mb-3 text-[14px] text-white/85">Prefer to talk first?</p>
+          <a
+            href={DESK_WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2.5 min-h-[48px] px-6 rounded border border-white/60 text-white text-[15px] font-semibold no-underline hover:bg-white/10"
+          >
+            <WhatsAppIcon size={20} />
+            Chat with us on WhatsApp
+          </a>
         </div>
       </section>
     </div>
